@@ -6,7 +6,7 @@ Gold and copper trails move along a Lorenz attractor. Drag to rotate the view. F
 
 ## Run locally
 
-Open `index.html` in a browser that supports WebGL. No build step is necessary.
+Open `index.html` in a browser. Without WebGL, the page shows a still image instead of the animation. No build step is necessary.
 
 To use a local server, run these commands in the project directory:
 

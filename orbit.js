@@ -3,7 +3,14 @@
 
   const canvas = document.querySelector('#orbit');
   const gl = canvas.getContext('webgl', { antialias: false, depth: false, stencil: false });
-  if (!gl) return;
+  if (!gl) {
+    const still = new Image();
+    still.className = 'still';
+    still.alt = 'Gold and copper trails around the two wings of the Lorenz attractor.';
+    still.src = 'assets/lorenz-attractor.webp';
+    canvas.replaceWith(still);
+    return;
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Store both edges of one ribbon. Each pair has the same position and tangent.
