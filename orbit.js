@@ -302,8 +302,15 @@
     addBloom();
   }
 
+  let resolution;
   function resize() {
     if (lost) return;
+    // Moving between displays can change pixel density without a window resize.
+    if (!resolution || !resolution.matches) {
+      if (resolution) resolution.removeEventListener('change', resize);
+      resolution = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+      resolution.addEventListener('change', resize);
+    }
     const w = canvas.clientWidth, h = canvas.clientHeight;
     radiansPerPixel = Math.PI / Math.min(w, h);
     const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (w * h)));
