@@ -12,6 +12,7 @@
     return;
   }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const playback = document.querySelector('#playback');
 
   // Store both edges of one ribbon. Each pair has the same position and tangent.
   const count = 25200, step = 1 / 300, stride = 11;
@@ -356,8 +357,17 @@
     cancelAnimationFrame(frame);
     frame = 0;
     previous = null;
+    playback.hidden = lost;
+    playback.classList.toggle('paused', paused);
+    playback.title = paused ? 'Resume animation' : 'Pause animation';
+    playback.setAttribute('aria-label', playback.title);
     if (!paused && !lost && !document.hidden) frame = requestAnimationFrame(tick);
   }
+  function togglePlayback() {
+    paused = !paused;
+    sync();
+  }
+  playback.addEventListener('click', togglePlayback);
   canvas.addEventListener('pointerdown', event => {
     if (pointer !== null || !event.isPrimary || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
@@ -394,7 +404,7 @@
       case 'ArrowUp': rotate(0, -step); break;
       case 'ArrowDown': rotate(0, step); break;
       case ' ':
-        if (!event.repeat) { paused = !paused; sync(); }
+        if (!event.repeat) togglePlayback();
         break;
       default: return;
     }

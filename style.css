@@ -14,3 +14,21 @@ body { margin: 0; }
 }
 #orbit.dragging { cursor: grabbing; }
 #orbit:focus-visible { outline: 2px solid #eebf82; outline-offset: -3px; }
+
+#playback {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #eebf8266;
+  border-radius: 50%;
+  background: #100d09d9;
+  color: #eebf82;
+  cursor: pointer;
+}
+#playback svg { display: block; margin: auto; }
+#playback.paused .pause, #playback:not(.paused) .play { display: none; }
+#playback:hover { border-color: currentColor; }
+#playback:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

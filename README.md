@@ -2,7 +2,7 @@
 
 ![Gold and copper trails around the two wings of the Lorenz attractor.](assets/lorenz-attractor.webp)
 
-Gold and copper trails move along a Lorenz attractor. Drag to rotate the view. For keyboard control, press Tab to select the canvas. Use the arrow keys to rotate and Space to pause or resume.
+Gold and copper trails move along a Lorenz attractor. Drag to rotate the view. Tap the button in the bottom right to pause or resume. For keyboard control, press Tab to select the canvas, then use the arrow keys to rotate and Space to pause or resume. If you prefer reduced motion, the animation starts paused.
 
 ## Run locally
 
