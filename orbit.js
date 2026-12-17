@@ -173,7 +173,14 @@
     }`;
 
   let uniforms, program, ribbon, triangle, filter, offset, composite, targets;
+  let maxWidth, maxHeight;
   function prepare() {
+    // The full-size scene must fit both its texture and the viewport.
+    const textureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    maxWidth = Math.min(textureSize, viewport[0]);
+    maxHeight = Math.min(textureSize, viewport[1]);
+
     const cap = gl.getExtension('OES_standard_derivatives')
       ? '#extension GL_OES_standard_derivatives : enable\n#define PIXEL_CAP\n' : '';
     program = link(vertexSource, cap + fragmentSource, 'position');
@@ -320,13 +327,14 @@
     }
     const w = canvas.clientWidth, h = canvas.clientHeight;
     radiansPerPixel = Math.PI / Math.min(w, h);
-    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (w * h)));
-    const width = Math.round(w * ratio), height = Math.round(h * ratio);
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (w * h)), maxWidth / w, maxHeight / h);
+    const width = Math.max(1, Math.round(w * ratio));
+    const height = Math.max(1, Math.round(h * ratio));
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     for (const target of targets) {
-      const tw = Math.max(1, Math.ceil(width / target.divisor));
-      const th = Math.max(1, Math.ceil(height / target.divisor));
+      const tw = Math.ceil(width / target.divisor);
+      const th = Math.ceil(height / target.divisor);
       if (tw === target.width && th === target.height) continue;
       target.width = tw;
       target.height = th;
